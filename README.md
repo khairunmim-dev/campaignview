@@ -12,4 +12,4 @@ Influencer campaign reporting tool for agencies.
 - Google login + guest mode (Firebase)
 - Works offline after first load (PWA, add to home screen)
 
-Built by Khairun Nessa Mim.
+Built by Mst. Khairun Nessa Mim.

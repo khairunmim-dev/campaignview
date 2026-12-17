@@ -800,3 +800,15 @@ body { background: linear-gradient(140deg, rgba(238,243,228,0.55), rgba(247,243,
 .adminInfo small { color: var(--ink-soft); }
 .adminMeta { text-align: right; font-size: 0.92rem; }
 .adminMeta small { color: var(--ink-soft); }
+
+/* Mobile fix: stack sidebar above main, wrap nav */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr !important; }
+  .side { position: static !important; height: auto !important; width: 100%; padding: 32px 22px; overflow: visible; }
+  .main { padding: 18px 14px 40px; max-width: 100%; overflow-x: hidden; }
+  .topNav { flex-wrap: wrap; padding: 12px 10px; gap: 6px; }
+  .topNav button { padding: 8px 14px; font-size: 0.9rem; }
+  .panel { padding: 22px 16px; }
+  .hero h2 { font-size: 1.6rem; }
+  table { display: block; overflow-x: auto; }
+}

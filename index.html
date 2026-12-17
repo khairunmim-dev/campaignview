@@ -34,6 +34,7 @@
       <button data-go="addCard">Add post</button>
       <button data-go="reportCard">Report</button>
       <button data-go="creatorCard">Creator views</button>
+      <button data-go="guideCard">How to use</button>
       <button id="authBtn" class="authBtn">Login</button>
       <button id="adminBtn" class="hidden" data-go="adminCard">Admin</button>
       <button id="logoutBtn" class="authBtn hidden">Logout</button>
@@ -173,9 +174,28 @@
       <button id="creatorBtn" class="primary">Calculate &amp; save creator</button>
       <div id="creatorResult"></div>
     </section>
-    <section class="panel hidden" id="adminCard">
+
+    <section class="panel" id="guideCard">
       <div class="panelHead">
         <span class="no">05</span>
+        <h2>How to use CampaignView</h2>
+      </div>
+      <p class="hint">A simple tool for influencer campaign reporting — follow these steps.</p>
+      <div class="exp-duties guideSteps">
+        <div class="duty"><span class="duty-check">1</span><p><strong>Login or guest:</strong> Login with Google to save your data in the cloud and use it from any device, or continue as guest — guest data stays only on this device.</p></div>
+        <div class="duty"><span class="duty-check">2</span><p><strong>Add a post:</strong> In "Add influencer post", write the brand name, influencer name, platform and the post link. You can also add a campaign picture and the influencer's photo link.</p></div>
+        <div class="duty"><span class="duty-check">3</span><p><strong>Enter the numbers:</strong> Open the influencer's post, see the views, likes, shares and comments, and type them here. Short forms work too — write 2.5M, 2.2K or 8.5 lakh.</p></div>
+        <div class="duty"><span class="duty-check">4</span><p><strong>See the result:</strong> The report counts Reach = total view, Impression = total view + 500, Engagement = like + share + comment, and the engagement rate — per post, per influencer and per campaign.</p></div>
+        <div class="duty"><span class="duty-check">5</span><p><strong>Update later:</strong> Views grow every day. Use the Update button on any row, change the numbers, and save again — the last updated time changes too.</p></div>
+        <div class="duty"><span class="duty-check">6</span><p><strong>Share the report:</strong> Copy the report as text, download a styled Excel or CSV file, or copy it straight into a Google Sheet.</p></div>
+        <div class="duty"><span class="duty-check">7</span><p><strong>Creator average views:</strong> In "Creator average views", save a creator's followers and recent post views per platform to know their average views before choosing them for a campaign.</p></div>
+        <div class="duty"><span class="duty-check">8</span><p><strong>Use it like an app:</strong> Add this site to your phone home screen. After the first load it also works offline.</p></div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="adminCard">
+      <div class="panelHead">
+        <span class="no">06</span>
         <h2>Admin panel</h2>
       </div>
       <p class="hint">Ke ke login koreche ar kar koyta campaign ache — shudhu tumi dekhte parba.</p>

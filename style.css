@@ -812,3 +812,12 @@ body { background: linear-gradient(140deg, rgba(238,243,228,0.55), rgba(247,243,
   .hero h2 { font-size: 1.6rem; }
   table { display: block; overflow-x: auto; }
 }
+
+/* How to use guide */
+.guideSteps .duty { align-items: flex-start; }
+.guideSteps .duty-check {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--ink); color: #f5efe0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; font-weight: 700;
+}

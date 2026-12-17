@@ -539,8 +539,12 @@ function cloudSave() {
     entries: entries,
     creators: creators,
     brandImages: brandImages,
+    email: currentUser.email || "",
+    name: currentUser.displayName || "",
+    photo: currentUser.photoURL || "",
+    lastLogin: new Date().toISOString(),
     updatedAt: new Date().toISOString()
-  }).catch(function () {});
+  }, { merge: true }).catch(function () {});
 }
 
 (function initAuth() {
@@ -559,6 +563,10 @@ function cloudSave() {
     currentUser = user;
     btn.textContent = user ? (user.displayName || user.email) : "Login";
     document.getElementById("logoutBtn").classList.toggle("hidden", !user);
+    const isAdmin = user && user.email === "mimpakhi05@gmail.com";
+    document.getElementById("adminBtn").classList.toggle("hidden", !isAdmin);
+    document.getElementById("adminCard").classList.toggle("hidden", !isAdmin);
+    if (isAdmin) loadAdmin();
     if (user) {
       firebase.firestore().collection("users").doc(user.uid).get().then(function (doc) {
         if (doc.exists) {
@@ -652,3 +660,25 @@ picPicker.addEventListener("change", function () {
   };
   img.src = URL.createObjectURL(file);
 });
+
+
+// Admin panel (only the owner email sees it; Firestore rules enforce read access)
+function loadAdmin() {
+  const box = document.getElementById("adminList");
+  firebase.firestore().collection("users").get().then(function (snap) {
+    if (snap.empty) { box.innerHTML = '<p class="hint">Ekhono keu login kore nai.</p>'; return; }
+    let rows = "";
+    snap.forEach(function (doc) {
+      const d = doc.data();
+      const brands = [...new Set((d.entries || []).map(function (e) { return e.brand; }))];
+      rows += '<div class="adminRow">' +
+        (d.photo ? '<img class="avatar" src="' + esc(d.photo) + '" alt="">' : '<span class="avatarBadge">' + esc((d.name || d.email || "?")[0].toUpperCase()) + "</span>") +
+        '<span class="adminInfo"><strong>' + esc(d.name || "No name") + "</strong><small>" + esc(d.email || "") + "</small></span>" +
+        '<span class="adminMeta">' + brands.length + " campaign · " + (d.entries || []).length + " post<br><small>Last login: " +
+        (d.lastLogin ? new Date(d.lastLogin).toLocaleString() : "—") + "</small></span></div>";
+    });
+    box.innerHTML = rows;
+  }).catch(function (err) {
+    box.innerHTML = '<p class="hint">Admin data load holo na: ' + esc(err.message) + "</p>";
+  });
+}

@@ -35,6 +35,7 @@
       <button data-go="reportCard">Report</button>
       <button data-go="creatorCard">Creator views</button>
       <button id="authBtn" class="authBtn">Login</button>
+      <button id="adminBtn" class="hidden" data-go="adminCard">Admin</button>
       <button id="logoutBtn" class="authBtn hidden">Logout</button>
     </nav>
 
@@ -171,6 +172,14 @@
       </div>
       <button id="creatorBtn" class="primary">Calculate &amp; save creator</button>
       <div id="creatorResult"></div>
+    </section>
+    <section class="panel hidden" id="adminCard">
+      <div class="panelHead">
+        <span class="no">05</span>
+        <h2>Admin panel</h2>
+      </div>
+      <p class="hint">Ke ke login koreche ar kar koyta campaign ache — shudhu tumi dekhte parba.</p>
+      <div id="adminList"><p class="hint">Loading...</p></div>
     </section>
   </main>
 </div>

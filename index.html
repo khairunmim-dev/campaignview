@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampaignView</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d3b2a">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<div class="walkBg" aria-hidden="true"></div>
+<div class="layout">
+  <aside class="side">
+    <p class="kicker">Influencer Campaign Tool</p>
+    <div class="brandHead">
+      <img class="logoImg" src="logo.webp" alt="CampaignView logo">
+      <h1>Campaign<em>View</em></h1>
+    </div>
+    <p class="sideNote">Reach, impression and engagement for every influencer post — counted the way agencies report to brands.</p>
+    <div class="formulaBox">
+      <p><span>Reach</span> = Total view</p>
+      <p><span>Impression</span> = Total view + 500</p>
+      <p><span>Engagement</span> = Like + Share + Comment</p>
+    </div>
+    <p class="sideFoot">Works offline after first load.<br>Your data stays on this device.</p>
+  </aside>
+
+  <main class="main" id="top">
+    <nav class="topNav">
+      <button data-go="top">Home</button>
+      <button data-go="campaignsCard">Campaigns</button>
+      <button data-go="addCard">Add post</button>
+      <button data-go="reportCard">Report</button>
+      <button data-go="creatorCard">Creator views</button>
+      <button id="authBtn" class="authBtn">Login</button>
+      <button id="logoutBtn" class="authBtn hidden">Logout</button>
+    </nav>
+
+    <section class="hero">
+      <img src="hero.webp" alt="Influencer campaign creators filming content">
+      <div class="heroText">
+        <span class="heroKicker">Brand × Influencer Campaign</span>
+        <h2 id="heroBrand">Your campaign</h2>
+        <p id="heroMeta">Add influencer posts below — reach, impression and engagement, counted the way agencies report to brands.</p>
+      </div>
+    </section>
+    <section class="panel hidden" id="campaignsCard">
+      <div class="panelHead">
+        <span class="no">00</span>
+        <h2>Your campaigns</h2>
+      </div>
+      <div id="campaignList"></div>
+    </section>
+
+    <section class="panel" id="addCard">
+      <div class="panelHead">
+        <span class="no">01</span>
+        <h2>Add influencer post</h2>
+      </div>
+      <div class="grid">
+        <label>Brand / product name
+          <input type="text" id="brand" placeholder="e.g. GlowSkin Serum">
+        </label>
+        <label>Influencer name
+          <input type="text" id="influencer" placeholder="e.g. Creator name">
+        </label>
+        <label>Platform
+          <select id="platform">
+            <option>Facebook</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>YouTube</option>
+          </select>
+        </label>
+        <label>Post / video link
+          <input type="text" id="link" placeholder="Paste post link">
+        </label>
+        <label>Campaign picture (optional)
+          <input type="file" id="brandImage" accept="image/*">
+        </label>
+        <label>Influencer photo link (optional)
+          <input type="text" id="photo" placeholder="Paste profile photo link">
+        </label>
+        <label>Total views
+          <input type="text" id="views" placeholder="e.g. 250000 or 2.5M or 250K" min="0">
+        </label>
+        <label>Likes
+          <input type="text" id="likes" placeholder="e.g. 12000 or 12K" min="0">
+        </label>
+        <label>Shares
+          <input type="text" id="shares" placeholder="e.g. 600" min="0">
+        </label>
+        <label>Comments
+          <input type="text" id="comments" placeholder="e.g. 450" min="0">
+        </label>
+      </div>
+      <button id="addBtn" class="primary">Add to report</button>
+      <button id="cancelEditBtn" class="hidden ghost">Cancel update</button>
+    </section>
+
+    <section class="panel hidden" id="reportCard">
+      <div class="panelHead">
+        <span class="no">02</span>
+        <h2>Campaign report</h2>
+      </div>
+      <div class="campaignTabs" id="campaignTabs"></div>
+
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Influencer</th><th>Platform</th><th>Post link</th><th>Reach</th>
+              <th>Impression</th><th>Engagement</th><th>Eng. rate</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        <tfoot id="totals"></tfoot>
+          </table>
+      </div>
+
+      <div class="panelHead shareHead">
+        <span class="no">03</span>
+        <h2>Share report</h2>
+      </div>
+      <div class="actions">
+        <button id="copyBtn" class="primary">Copy report</button>
+        <button id="excelBtn" class="dark">Download Excel (.xlsx)</button>
+        <button id="csvBtn" class="ghost">Download CSV</button>
+        <button id="sheetBtn" class="ghost">Copy for Google Sheet</button>
+      </div>
+      <p class="note" id="copyMsg"></p>
+    </section>
+
+    <section class="panel" id="creatorCard">
+      <div class="panelHead">
+        <span class="no">04</span>
+        <h2>Creator average views</h2>
+      </div>
+      <p class="hint">Recent 6 post/reel-er view gula comma diye likho — average ber hoye jabe. Follower count-o rekhe dao, bar bar check korte hobe na.</p>
+      <div class="grid">
+        <label>Creator name
+          <input type="text" id="creatorName" placeholder="e.g. Creator name">
+        </label>
+        <label>&nbsp;<span class="hintInline">Followers + recent views per platform</span></label>
+        <label>Facebook followers
+          <input type="text" id="fbFollowers" placeholder="e.g. 850000" min="0">
+        </label>
+        <label>Facebook recent views (comma separated)
+          <input type="text" id="fbViews" placeholder="e.g. 250000, 180000, 320000, 210000, 190000, 275000">
+        </label>
+        <label>Instagram followers
+          <input type="text" id="igFollowers" placeholder="e.g. 420000" min="0">
+        </label>
+        <label>Instagram recent views (comma separated)
+          <input type="text" id="igViews" placeholder="e.g. 150000, 120000, 98000, 175000, 132000, 160000">
+        </label>
+        <label>TikTok followers
+          <input type="text" id="ttFollowers" placeholder="e.g. 610000" min="0">
+        </label>
+        <label>TikTok recent views (comma separated)
+          <input type="text" id="ttViews" placeholder="e.g. 400000, 350000, 520000, 290000, 310000, 460000">
+        </label>
+        <label>YouTube subscribers
+          <input type="text" id="ytFollowers" placeholder="e.g. 300000" min="0">
+        </label>
+        <label>YouTube recent views (comma separated)
+          <input type="text" id="ytViews" placeholder="e.g. 90000, 75000, 110000, 68000, 82000, 95000">
+        </label>
+      </div>
+      <button id="creatorBtn" class="primary">Calculate &amp; save creator</button>
+      <div id="creatorResult"></div>
+    </section>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

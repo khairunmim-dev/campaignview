@@ -1,0 +1,20 @@
+{
+  "name": "CampaignView",
+  "short_name": "CampaignView",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#1d3b2a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
